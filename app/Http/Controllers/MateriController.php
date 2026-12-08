@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class MateriController extends Controller
+{
+    public function index(Request $request)
+    {
+        $activeTab = $request->get('tab', 'dasa-darma');
+
+        $materiList = [
+            'dasa-darma' => [
+                'title' => 'Dasa Darma & Tri Satya',
+                'description' => 'Kode kehormatan dan pedoman moral seorang Pramuka Indonesia.',
+                'icon' => 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+            ],
+            'semaphore' => [
+                'title' => 'Sandi Semaphore',
+                'description' => 'Metode pengiriman sinyal visual menggunakan sepasang bendera.',
+                'icon' => 'M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9',
+            ],
+            'morse' => [
+                'title' => 'Sandi Morse',
+                'description' => 'Sistem representasi huruf dan angka melalui kombinasi titik (.) dan garis (-).',
+                'icon' => 'M13 10V3L4 14h7v7l9-11h-7z',
+            ],
+            'pramuka' => [
+                'title' => 'Pengetahuan & Sejarah Pramuka',
+                'description' => 'Sejarah Lord Baden Powell, lambang tunas kelapa, dan tingkatan Pramuka Penggalang.',
+                'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+            ],
+            'tali-simpul' => [
+                'title' => 'Tali Temali & Simpul',
+                'description' => 'Kumpulan teknik membuat simpul penting dalam kepramukaan dan pioneering.',
+                'icon' => 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
+            ],
+        ];
+
+        return view('materi.index', compact('activeTab', 'materiList'));
+    }
+}

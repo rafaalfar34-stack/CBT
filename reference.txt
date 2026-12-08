@@ -1,0 +1,627 @@
+--- PAGE 1 ---
+2 
+ 
+ 
+
+
+--- PAGE 2 ---
+2 
+Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+21 
+ 
+KATA PENGANTAR 
+ 
+Puji dan syukur kehadirat Allah SWT atas segala rahmat, karunia, serta hidayah-Nya sehingga 
+Buku Panduan Pengguna (User Manual) GelarIt - Wikrama Lost & Found System ini dapat 
+diselesaikan dengan baik. 
+ 
+GelarIt merupakan sistem informasi berbasis web yang dikembangkan untuk mendukung 
+kebutuhan warga SMK Wikrama Bogor dalam pengelolaan informasi barang hilang dan barang 
+ditemukan secara lebih efektif, terstruktur, dan terdokumentasi. Sistem ini hadir sebagai solusi 
+atas proses pengelolaan barang hilang dan ditemukan yang sebelumnya masih dilakukan secara 
+manual, sehingga informasi sering kali sulit diakses dan proses pengembalian barang kepada 
+pemilik menjadi kurang optimal. 
+ 
+Melalui GelarIt, pengguna dapat melaporkan barang hilang maupun barang yang ditemukan, 
+melakukan pencarian informasi barang, mengajukan klaim kepemilikan, serta memantau status 
+proses pengembalian barang. Selain itu, pihak sekolah dapat mengelola data barang, 
+memverifikasi klaim, dan mendokumentasikan proses pengambilan barang secara lebih tertib 
+dan terorganisir. 
+ 
+Pengembangan sistem ini diharapkan dapat membantu menciptakan lingkungan sekolah yang 
+lebih tertib, meningkatkan efisiensi pengelolaan barang hilang dan ditemukan, serta mendukung 
+transformasi digital di lingkungan SMK Wikrama Bogor. Ke depannya, GelarIt masih dapat 
+dikembangkan dengan berbagai fitur tambahan sesuai kebutuhan pengguna dan perkembangan 
+teknologi. 
+ 
+Buku Panduan Pengguna ini disusun sebagai acuan bagi seluruh pengguna dalam 
+mengoperasikan sistem GelarIt. Panduan ini mencakup penjelasan mengenai fitur-fitur utama 
+sistem, seperti Login, Pengelolaan Data Barang, Pelaporan Barang Hilang dan Ditemukan, 
+Pengajuan Klaim Barang, Verifikasi Klaim, Pengelolaan Status Barang, Notifikasi, serta Logout 
+Sistem. Setiap bagian dilengkapi dengan penjelasan dan ilustrasi langkah-langkah penggunaan 
+agar mudah dipahami oleh pengguna. 
+ 
+Akhir kata, semoga Buku Panduan Pengguna GelarIt ini dapat memberikan manfaat dan 
+membantu seluruh pengguna dalam memanfaatkan sistem dengan baik dan optimal.
+1 
+
+--- PAGE 3 ---
+3 
+Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  2 
+Daftar Isi 
+ 
+KATA PENGANTAR ...................................................................................................................... 2 
+Daftar Isi ...................................................................................................................................... 3 
+Aplikasi GelarIt ............................................................................................................................ 4 
+User / Pengguna Aplikasi ............................................................................................................ 4 
+Alur Program ............................................................................................................................... 4 
+Interface Aplikasi ........................................................................................................................ 6 
+1. Register User ................................................................................................................... 6 
+2. Login User ....................................................................................................................... 6 
+1. Logout Sistem .................................................................................................................. 7 
+2. User Admin...................................................................................................................... 7 
+a.  Data Item ................................................................................................................... 7 
+b. Data Kategori Barang ................................................................................................ 10 
+c. Data User Management ............................................................................................ 11 
+d. Data lokasi management .......................................................................................... 13 
+e. Data Permintaan barang ........................................................................................... 14 
+f. Dashboard Admin ...................................................................................................... 15 
+5. User Students .................................................................................................................. 16 
+a.  Dashboard ............................................................................................................... 16 
+b.  Halaman Membuat Laporan ................................................................................... 16 
+d. Halaman Detail barang ............................................................................................. 17 
+e. Halaman My Report .................................................................................................. 18 
+f. Halaman My Claims ................................................................................................... 19 
+ 
+
+--- PAGE 4 ---
+4 
+Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  3 
+Aplikasi GelarIt 
+GelarIt (Wikrama Lost & Found System) adalah aplikasi yang digunakan untuk 
+membantu proses pengelolaan barang hilang dan barang ditemukan secara 
+terstruktur di lingkungan SMK Wikrama Bogor. Aplikasi ini dikembangkan untuk 
+memudahkan pelaporan barang hilang maupun barang ditemukan, pengelolaan data 
+barang, proses klaim kepemilikan, serta pemantauan status barang hingga proses 
+pengembalian kepada pemilik yang sah. 
+ 
+Aplikasi ini digunakan untuk menyimpan dan mengelola data barang hilang dan 
+barang ditemukan, mulai dari proses pelaporan oleh pengguna, pencatatan 
+informasi barang, pencarian dan penyaringan data barang, pengajuan klaim 
+kepemilikan, verifikasi klaim oleh admin, hingga penyajian informasi dan statistik 
+melalui dashboard yang informatif. Dengan adanya GelarIt, proses pengelolaan 
+barang hilang dan ditemukan menjadi lebih efektif, terorganisir, dan mudah diakses 
+oleh seluruh warga sekolah. 
+ 
+Aplikasi GelarIt masih dapat dikembangkan sesuai kebutuhan di masa mendatang. 
+User / Pengguna Aplikasi 
+Aplikasi GelarIt mempunyai beberapa level user antara lain: 
+1. User Administrator 
+2. User Students 
+ 
+ 
+ 
+Alur Program 
+Alur program / Flowchart pada aplikasi GelarIt adalah sebagai berikut 
+
+--- PAGE 5 ---
+6 
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+ 
+24 
+Interface Aplikasi 
+ 
+1. Register User 
+ 
+Register User digunakan untuk membuat akun baru agar dapat mengakses sistem. 
+Setiap user akan mendapatkan username dan password yang dapat digunakan 
+untuk login. Proses register dapat dilakukan sebagai berikut: 
+ Buka web browser seperti Google Chrome, Mozilla Firefox, dan lain-
+lain. Disarankan menggunakan browser Google Chrome agar 
+mencetak laporan dapat disesuaikan. 
+ Ketikkan alamat aplikasi http://localhost:5173/ untuk sekarang website masih 
+berjalan di localhost   
+ Masukkan Full Name(1), Email(2), dan Password(3) kemudian klik tombol Create 
+Account(4). 
+ 
+ 
+2. Login User 
+Login user digunakan untuk masuk ke dalam sistem, semua user sudah dibuatkan user  
+name dan password masing-masing. Login sistem dapat dilakukan dengan cara sebagai  
+berikut: 
+ Masukan Email (1) dan Password(2), kemudian klik tombol login(3) 
+ 
+ 
+1 
+2 
+3 
+4 
+1 
+2 
+3 
+
+--- PAGE 6 ---
+7 
+ 
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+4 
+  5 
+1. Logout Sistem 
+Untuk keluar dari website dapat dilakukan dengan Logout, yaitu dengan klik tombol 
+logout(1) dan lalu dia akan langsung melogout akun kita sepert gambar ini: 
+ 
+ 
+2. User Admin 
+Halaman User Admin  digunakan utuk mengolah data-data yang hanya diakses oleh 
+admin antara lain: 
+a. Data Item 
+Data Item digunakan untuk menambah Item(1),  edit(2), hapus (3), 
+halaman trash(4), dan export excel (5). data item yang ditunjukkan 
+pada gambar berikut: 
+ 
+1 
+1 
+2 
+3 
+4 
+ 5 
+
+--- PAGE 7 ---
+8 
+Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+  
+4 
+  6 
+ 
+ Klik tombol Tambah Data Tanaman untuk menambah data, kemudian isi form nya (1), 
+Masukan foto barangnnya(2) dan klik Create Item (3). 
+ 
+ Klik tombol edit  untuk mengedit data, kemudian ubah data yang tampil di form edit(1), 
+selanjutnya klik tombol update Item(2)  untuk menyimpan perubahan.  
+ 
+ 
+ 
+ Klik tombol Delete untuk menghapus data item, Setelah tombol hapus diklik maka tampil 
+alert konfirmasi Hapus (1) seperti berikut:
+1 
+2 
+3 
+1 
+2 
+
+--- PAGE 8 ---
+9 
+Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+  
+4 
+  7 
+  
+ 
+ 
+ 
+ Klik tombol Trash untuk memasuki halaman recycle yang dimana item yang sudah 
+dihapus masih bisa dikembalikan lagi, klik tombol Restore(1) untuk mengembalikan data 
+yang sudah dihapus, jika ingin dihapus permanen klik tombol Delete(2), dan klik tombol 
+back to items(3) untuk kembali ke halaman data Barang. 
+ 
+ 
+ 
+ Klik tombol Export Excel untuk mengexport data yang sudah kita bikin menjadi format Excel 
+alias xlsx. Export ini berisi data yang seperti gambar berikut: 
+ 
+ 
+ 
+1 
+1 
+ 2 
+3 
+
+--- PAGE 9 ---
+10
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  8 
+ 
+b. Data Kategori Barang 
+Halaman Kategori digunakan untuk mengolah data Kategori. Pada 
+halaman Data Kategori Barang  terdiri dari tombol Tambah Data 
+Kategori Barang(1), Trash (2), Export Excel(3), dan tombol Edit dan 
+Hapus (4) data. 
+ 
+ 
+ 
+ 
+ Klik Add Category untuk menambahkan Data Kategori untuk kategori tanaman, 
+Masukan nama Kategori(1), isi deskripsinya(2), dan klik Create Category(3). 
+ 
+ Klik tombol recycle bin untuk mengakses data yang sudah terhapus, klik logorecycle(1) 
+untuk mengembalikan data yang sudah terhapus, klik logo sampah(2) untuk 
+menghapus data secara permanen, dan jika sudah selesai klik Back to Categories(3) 
+untuk kembali. 
+ 
+1 
+2 
+3 
+4 
+1 
+2 
+3 
+1 
+ 2 
+3 
+
+--- PAGE 10 ---
+11
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  9 
+ 
+ 
+ Klik tombol Export categories untuk mengexport data kategori yang sudah kita bikin 
+menjadi format Excel alias xlsx. Export ini berisi data yang seperti gambar berikut: 
+ 
+ 
+ Klik tombol yang berlogo pulpen untuk mengedit data, kemudian ubah data yang tampil di 
+form edit(1), selanjutnya klik tombol update category(2)  untuk menyimpan perubahan.  
+ 
+ 
+ Klik tombol yang berlogo sampah  untuk menghapus data kategori, Setelah tombol hapus 
+diklik maka tampil alert konfirmasi Hapus (1) seperti berikut: 
+ 
+c. Data User Management 
+Data User digunakan untuk menambah User(1), edit (2), delete (3), trash(4), dan 
+export(5)  data user yang ditunjukkan pada gambar berikut: 
+ 
+1 
+2 
+1 
+
+--- PAGE 11 ---
+12
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  10 
+ 
+ 
+ 
+ Klik Add Data untuk menambahkan User  untuk User Management, Masukan nama(1), 
+email(2), password(3), pilih role(4) dan klik Create (5). 
+ 
+ 
+ 
+ Klik tombol Edit untuk mengedit data, kemudian ubah data yang tampil di form edit(1), 
+selanjutnya klik tombol update(2)  untuk menyimpan perubahan.  
+ 
+v 
+v 
+v 
+v 
+v 
+1 
+2 
+ 3 
+4 
+ 5 
+1 
+2 
+3 
+4 
+5 
+v 
+1 
+v 
+2 
+
+--- PAGE 12 ---
+13
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  11 
+ 
+ 
+ Klik tombol delete untuk menghapus data user, Setelah tombol hapus diklik maka tampil alert 
+konfirmasi Hapus  seperti berikut: 
+ 
+ 
+       d. Data lokasi management  
+ Data Lokasi digunakan untuk menambah Lokasi(1), edit (2), delete (3), trash(4), 
+dan export(5)  data Lokasi yang ditunjukkan pada gambar berikut: 
+ 
+ Klik Add Data untuk menambahkan Lokasi  untuk Lokasi management, Masukan Nama 
+lokasi(1), deskripsi(2),  klik Create Location (5). 
+                     
+`         
+ Klik tombol Edit untuk mengedit data, kemudian ubah data yang tampil di form edit(1), 
+selanjutnya klik tombol update(2)  untuk menyimpan perubahan. 
+v 
+1 
+v 
+2 v 
+ 3 
+v v 
+4 
+5 
+v 
+v 
+v 
+1 
+2 
+3 
+
+--- PAGE 13 ---
+14
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  12 
+  
+ 
+ Klik tombol recycle bin untuk mengakses data yang sudah terhapus, klik logorecycle(1) 
+untuk mengembalikan data yang sudah terhapus, klik logo sampah(2) untuk 
+menghapus data secara permanen, dan jika sudah selesai klik Back to Locations(3) 
+untuk kembali. 
+ 
+ 
+ 
+ Klik tombol delete untuk menghapus data user, Setelah tombol hapus diklik maka 
+tampil alert konfirmasi Hapus  seperti berikut: 
+ 
+ 
+e. Data Permintaan barang  
+          Data Request digunakan untuk melakukan persetujuan permintaan (1), 
+penolakan (2), delete (3), dan halaman trash(4): 
+    
+ Apabila admin sudah setuju maka akan keluar tombol taken (1) buat menandakan 
+bahwa murid sudah mengambil barang tsb:
+v 
+v 
+1 
+2 
+v v 
+1 
+ 2 
+v 
+3 
+v v v 
+v 
+1 
+2 
+3 
+4 
+
+--- PAGE 14 ---
+15
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  13 
+  
+ 
+ 
+ Klik tombol recycle bin untuk mengakses data yang sudah terhapus, klik logorecycle(1) 
+untuk mengembalikan data yang sudah terhapus, klik logo sampah(2) untuk 
+menghapus data secara permanen, dan jika sudah selesai klik Back(3) untuk kembali. 
+ 
+ Klik tombol delete untuk menghapus data request, Setelah tombol hapus diklik maka tampil 
+alert konfirmasi Hapus  seperti berikut: 
+ 
+ 
+ 
+ 
+f. Dashboard Admin 
+Berisikan statistik data – data yang sudah dibuat seperti Total barang(1), Total 
+permintaan yang masih menunggu(2), Total permintaan(3), dan Total user(4). 
+Hal ini juga dilengkapkan dengan statistik dengan data menggunakan recharts 
+seperti Jumlah barang dengan status(5) dan Jumlah request berdasarkan 
+status(6). Berikut tampilan dashboard Admin: 
+ 
+v v v v 
+v v 
+v 
+1 
+v v 
+v 
+1 
+ 2 
+3 
+1 
+2 
+3 
+4 
+5 
+5 
+
+--- PAGE 15 ---
+16
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  14 
+ 
+5. User Students 
+Halaman User Students digunakan untuk melaporkan barang yang hilang, melihat 
+laporan-laporan barang hilang, melakukan komentar terhadap barang tsb dan 
+melakukan permintaaan 
+a. Dashboard 
+ 
+Seperti digambar dibawah user bisa melihat Laporan milik kita(1), notifikasi (2), 
+melaporkan (3), melihat laporan-laporan(4), dan melihat barang yang kita 
+klaim(5): 
+ 
+b. Halaman Membuat Laporan 
+ 
+Dihalaman ini kita dapat membuat laporan apabila barang kita ilang dengan 
+cara isi Formnya(1), pilih foto(2), dan klik create Report(3) 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+v 
+v 
+ v 
+1 
+2 
+4
+3 
+ 5
+v 
+v 
+v 
+1 
+2 
+3 v 
+
+--- PAGE 16 ---
+17
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  15 
+ 
+  
+c. Halaman galeri laporan-laporan yang dibuat 
+Halaman ini berisikan laporan laporan yang dibuat oleh siswa yang memiliki 4 status 
+yaitu lost, found, claimed, dan taken. Disini terdapat barang-barangnnya(1), fitur 
+search(2), dan filter(3): 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+d. Halaman Detail barang 
+Halaman ini bisa diakses dengan mengklik card laporan yan ada di Galeri 
+Barang nah di halaman ini terdapat detail dari barang tsb(1), dapat 
+berkomentar (2), dan dapat melakukan permintaan(3):
+v 
+1 
+v 
+2 
+ 3 
+v 
+
+--- PAGE 17 ---
+18
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  16 
+a.  
+ 
+   
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+e. Halaman My Report 
+Halaman ini berisikan laporan laporan yang kita buat disini terdapat Laporan-
+laporan(1), filter Laporan(2), Search(3), edit dan hapus (4): 
+ 
+v 
+v 
+v 
+1 
+2 
+3 
+v 
+v 
+v 
+v 
+1 
+2 
+ 3 
+4 
+
+--- PAGE 18 ---
+19
+ Manual Book Website GelarIt – Tim IT SMK Wikrama 2026 
+ 
+ 
+  
+4 
+  17 
+ 
+  
+f. Halaman My Claims 
+Halaman ini berisikan seluruh permintaan-permintaan barang kita baik yang 
+berstatus pending, approve, rejected, claimed, dan completed(1), Card 
+status(2), dan button detail(3):  
+ 
+ 
+v 
+v 
+v 
+1 
+2 
+3 
