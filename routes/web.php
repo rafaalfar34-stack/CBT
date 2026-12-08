@@ -42,15 +42,18 @@ Route::middleware(['auth', 'role:admin,pembina,anggota'])->group(function () {
 
 // Role-based routing for specific features
 Route::middleware(['auth', 'role:admin,pembina'])->group(function () {
-    Route::resource('anggota', AnggotaController::class)->except(['index', 'create', 'edit']);
-    Route::get('anggota', [AnggotaController::class, 'index'])->name('anggota.index');
+    // Anggota: export must be registered before the resource/show route
     Route::get('anggota/export', [AnggotaController::class, 'export'])->name('anggota.export');
+    Route::get('anggota', [AnggotaController::class, 'index'])->name('anggota.index');
+    Route::resource('anggota', AnggotaController::class)->except(['index', 'create', 'edit']);
 
-    Route::resource('kegiatan', KegiatanController::class);
+    // Kegiatan: export must be registered before the resource/show route
     Route::get('kegiatan/export/{id}', [KegiatanController::class, 'export'])->name('kegiatan.export');
+    Route::resource('kegiatan', KegiatanController::class);
 
-    Route::resource('absensi', AbsensiController::class);
+    // Absensi
     Route::get('absensi/export', [AbsensiController::class, 'export'])->name('absensi.export');
+    Route::resource('absensi', AbsensiController::class);
 });
 
 // ---------- LAPORAN ----------
