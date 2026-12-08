@@ -1,15 +1,19 @@
-@extends('layouts.app')
+@extends('layouts.guest')
 
 @section('content')
-<div class="flex flex-col lg:flex-row h-screen gap-8">
-    <div class="w-full lg:w-1/2 lg:pr-12 lg:pt-20">
-        <div class="text-center lg:text-left mb-8">
-            <h1 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Selamat Datang</h1>
+<div class="w-full max-w-4xl">
+    <div class="flex flex-col lg:flex-row lg:gap-10">
+    <div class="hidden lg:flex w-1/2 flex-col justify-center">
+        <div class="mb-8">
+            <div class="h-14 w-14 rounded-2xl bg-amber-500 flex items-center justify-center mb-5 shadow-sm">
+                <svg class="h-7 w-7 text-slate-900" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2h2m2-4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2h2"/></svg>
+            </div>
+            <h1 class="text-4xl font-extrabold text-slate-900 mb-4">Selamat Datang</h1>
             <p class="text-lg text-slate-500">Masuk untuk melanjutkan ke dashboard sistem pramuka</p>
         </div>
     </div>
 
-    <div class="w-full lg:w-1/2 p-8 lg:p-12 bg-white rounded-2xl shadow-lg max-w-md">
+    <div class="w-full lg:w-1/2 p-6 sm:p-8 lg:p-10 bg-white rounded-2xl shadow-lg">
         <div class="text-center mb-8">
             <div class="h-12 w-12 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-4">
                 <svg class="h-6 w-6 text-amber-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2h2m2-4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2h2"/></svg>
@@ -45,15 +49,5 @@
             </div>
         </form>
     </div>
+    </div>
 </div>
-
-@if ($errors->any())
-<div class="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-    <p class="font-medium">Terjadi kesalahan:</p>
-    <ul class="list-disc list-inside space-y-0.5">
-        @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-</div>
-@endif

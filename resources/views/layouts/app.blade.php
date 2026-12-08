@@ -34,6 +34,7 @@
           }
       }">
 
+    @auth
     <!-- Sidebar -->
     <aside x-cloak
            :class="[
@@ -242,15 +243,20 @@
             </div>
         </div>
     </aside>
+    @endauth
 
     <!-- Main Container -->
     <!-- Margin kiri otomatis menyesuaikan: jika sidebar normal = lg:pl-64; jika dikecilkan = lg:pl-20; jika tertutup = pl-0 -->
+    @auth
     <div :class="sidebarOpen ? (sidebarMini ? 'lg:pl-20 pl-0' : 'lg:pl-64 pl-0') : 'pl-0'"
          class="transition-all duration-300 min-h-screen flex flex-col">
+    @else
+    <div class="min-h-screen flex flex-col">
+    @endauth
         
         <!-- Header Atas Sticky -->
         <header class="sticky top-0 z-30 flex h-16 items-center gap-3 sm:gap-4 border-b border-slate-200 bg-white/95 backdrop-blur px-4 sm:px-6">
-            
+            @auth
             <!-- Tombol Toggle Sidebar / Mini Sidebar -->
             <button @click="toggleSidebar()"
                     :title="sidebarMini ? 'Perbesar Sidebar' : 'Kecilkan Sidebar'"
@@ -259,12 +265,14 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
+            @endauth
 
             <!-- Judul Halaman -->
             <div class="flex-1 min-w-0">
                 <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">@yield('header', 'Dashboard')</h1>
             </div>
 
+            @auth
             <!-- Tombol Cepat Kecilkan/Lebarkan di Header (Khusus Desktop) -->
             <div class="hidden lg:flex items-center">
                 <button type="button"
@@ -278,6 +286,7 @@
                     <span x-text="sidebarMini ? 'Perbesar Menu' : 'Kecilkan Menu'">Kecilkan Menu</span>
                 </button>
             </div>
+            @endauth
 
             <!-- Tanggal Sekarang -->
             <div class="text-xs sm:text-sm font-medium text-slate-500 hidden sm:block">
