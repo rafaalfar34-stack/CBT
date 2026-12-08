@@ -34,7 +34,6 @@
           }
       }">
 
-    @auth
     <!-- Sidebar -->
     <aside x-cloak
            :class="[
@@ -66,9 +65,11 @@
         </div>
 
         @php
-            $userRole = auth()->user()->role->name ?? 'anggota';
+            $user = auth()->user();
+            $userRole = $user?->role?->name ?? 'tamu';
             $isAdmin = $userRole === 'admin';
             $isPembina = $userRole === 'pembina';
+            $isGuest = $user === null;
         @endphp
 
         <!-- Navigasi Menu -->
@@ -188,15 +189,16 @@
         <!-- User Info & Tombol Aksi Bawah -->
         <div class="border-t border-slate-800 p-3 shrink-0 bg-slate-900/90">
             
+            @auth
             <!-- User Profile Snippet -->
             <div class="flex items-center gap-3 mb-3 p-1 rounded-xl"
                  :class="sidebarMini ? 'lg:justify-center' : ''"
-                 title="{{ auth()->user()->name ?? 'User' }} ({{ $userRole }})">
+                 title="{{ $user?->name ?? 'User' }} ({{ $userRole }})">
                 <div class="h-10 w-10 shrink-0 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold uppercase text-amber-400 border border-slate-600">
-                    {{ substr(auth()->user()->name ?? 'U', 0, 1) }}
+                    {{ strtoupper(substr($user?->name ?? 'U', 0, 1)) }}
                 </div>
                 <div class="min-w-0 flex-1" :class="sidebarMini ? 'lg:hidden block' : 'block'">
-                    <div class="text-xs font-bold truncate text-white">{{ auth()->user()->name ?? 'User' }}</div>
+                    <div class="text-xs font-bold truncate text-white">{{ $user?->name ?? 'User' }}</div>
                     <div class="text-[11px] text-amber-400 truncate capitalize font-medium">{{ $userRole }}</div>
                 </div>
             </div>
@@ -215,6 +217,19 @@
                     Role Anggota · Laporan
                 @endif
             </div>
+            @else
+            <div class="flex items-center gap-3 mb-3 p-1 rounded-xl"
+                 :class="sidebarMini ? 'lg:justify-center' : ''"
+                 title="Tamu">
+                <div class="h-10 w-10 shrink-0 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold uppercase text-amber-400 border border-slate-600">
+                    ?
+                </div>
+                <div class="min-w-0 flex-1" :class="sidebarMini ? 'lg:hidden block' : 'block'">
+                    <div class="text-xs font-bold truncate text-white">Tamu</div>
+                    <div class="text-[11px] text-slate-400 truncate">Silakan login</div>
+                </div>
+            </div>
+            @endauth
 
             <div class="space-y-1.5">
                 <!-- Tombol Khusus Kecilkan / Perbesar Sidebar (Desktop) -->
@@ -230,6 +245,7 @@
                     <span :class="sidebarMini ? 'lg:hidden inline' : 'inline'">Kecilkan Sidebar</span>
                 </button>
 
+                @auth
                 <!-- Tombol Logout -->
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
@@ -240,23 +256,25 @@
                         <span :class="sidebarMini ? 'lg:hidden inline' : 'inline'">Keluar</span>
                     </button>
                 </form>
+                @else
+                <a href="{{ route('login') }}"
+                   class="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-3 py-2 text-xs text-slate-900 hover:bg-amber-400 transition font-semibold">
+                    <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+                    <span :class="sidebarMini ? 'lg:hidden inline' : 'inline'">Masuk</span>
+                </a>
+                @endauth
             </div>
         </div>
     </aside>
-    @endauth
 
     <!-- Main Container -->
     <!-- Margin kiri otomatis menyesuaikan: jika sidebar normal = lg:pl-64; jika dikecilkan = lg:pl-20; jika tertutup = pl-0 -->
-    @auth
     <div :class="sidebarOpen ? (sidebarMini ? 'lg:pl-20 pl-0' : 'lg:pl-64 pl-0') : 'pl-0'"
          class="transition-all duration-300 min-h-screen flex flex-col">
-    @else
-    <div class="min-h-screen flex flex-col">
-    @endauth
         
         <!-- Header Atas Sticky -->
         <header class="sticky top-0 z-30 flex h-16 items-center gap-3 sm:gap-4 border-b border-slate-200 bg-white/95 backdrop-blur px-4 sm:px-6">
-            @auth
+            
             <!-- Tombol Toggle Sidebar / Mini Sidebar -->
             <button @click="toggleSidebar()"
                     :title="sidebarMini ? 'Perbesar Sidebar' : 'Kecilkan Sidebar'"
@@ -265,14 +283,12 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
-            @endauth
 
             <!-- Judul Halaman -->
             <div class="flex-1 min-w-0">
                 <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">@yield('header', 'Dashboard')</h1>
             </div>
 
-            @auth
             <!-- Tombol Cepat Kecilkan/Lebarkan di Header (Khusus Desktop) -->
             <div class="hidden lg:flex items-center">
                 <button type="button"
@@ -286,7 +302,6 @@
                     <span x-text="sidebarMini ? 'Perbesar Menu' : 'Kecilkan Menu'">Kecilkan Menu</span>
                 </button>
             </div>
-            @endauth
 
             <!-- Tanggal Sekarang -->
             <div class="text-xs sm:text-sm font-medium text-slate-500 hidden sm:block">
