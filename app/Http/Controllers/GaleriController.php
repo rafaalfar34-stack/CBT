@@ -11,6 +11,7 @@ class GaleriController extends Controller
     public function index()
     {
         $galeri = Galeri::with('user')->latest()->paginate(12);
+
         return view('galeri.index', compact('galeri'));
     }
 
@@ -46,6 +47,7 @@ class GaleriController extends Controller
         }
 
         $galeri->delete();
+
         return redirect()->route('galeri.index')->with('success', 'Foto galeri berhasil dihapus.');
     }
 }

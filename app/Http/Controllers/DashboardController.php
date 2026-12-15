@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Absensi;
 use App\Models\Anggota;
 use App\Models\Kegiatan;
-use App\Models\Absensi;
 use App\Models\Laporan;
-use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {

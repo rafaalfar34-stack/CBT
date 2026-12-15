@@ -80,7 +80,7 @@
     @auth
     <div class="mt-8 p-6 rounded-2xl bg-white shadow-lg max-w-2xl mx-auto">
         <h2 class="text-xl font-bold text-slate-900 mb-4">Selamat Datang, {{ auth()->user()->name }}</h2>
-        <p class="text-slate-500">Anda berhasil login sebagai <strong>{{ auth()->user()->role->name }}</strong>. Sistem ini dirancang untuk memudahkan pengelolaan seluruh kegiatan pramuka.</p>
+        <p class="text-slate-500">Anda berhasil login sebagai <strong>{{ auth()->user()?->role?->name ?? 'anggota' }}</strong>. Sistem ini dirancang untuk memudahkan pengelolaan seluruh kegiatan pramuka.</p>
         <div class="mt-6 pt-6 border-t border-slate-200">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

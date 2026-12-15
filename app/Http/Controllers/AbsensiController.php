@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Absensi;
-use App\Models\Anggota;
 use App\Models\Kegiatan;
+use App\Services\ExcelService;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class AbsensiController extends Controller
 {
@@ -49,6 +50,7 @@ class AbsensiController extends Controller
     public function show($id)
     {
         $absensi = Absensi::with(['anggota', 'kegiatan'])->findOrFail($id);
+
         return view('absensi.show', compact('absensi'));
     }
 
@@ -75,6 +77,41 @@ class AbsensiController extends Controller
     public function export()
     {
         $absensi = Absensi::with(['anggota', 'kegiatan'])->get();
+
         return view('absensi.export', compact('absensi'));
+    }
+
+    public function exportExcel(ExcelService $excelService): BinaryFileResponse
+    {
+        $absensi = Absensi::with(['anggota', 'kegiatan'])->get();
+
+        $headers = [
+            'No',
+            'No Anggota',
+            'Nama Anggota',
+            'Kegiatan',
+            'Kategori',
+            'Status',
+            'Tanggal Absensi',
+        ];
+
+        $rows = $absensi->values()->map(function (Absensi $item, int $index) {
+            return [
+                $index + 1,
+                $item->anggota->no_anggota ?? '',
+                $item->anggota->nama_lengkap ?? '',
+                $item->kegiatan->nama_kegiatan ?? '',
+                $item->kegiatan->kategori ?? '',
+                ucfirst($item->status ?? ''),
+                $item->tanggal_absensi ? date('Y-m-d H:i:s', strtotime((string) $item->tanggal_absensi)) : '',
+            ];
+        })->all();
+
+        $path = $excelService->createXlsx($headers, $rows, 'Data Absensi');
+        $fileName = 'data-absensi-'.now()->format('Y-m-d').'.xlsx';
+
+        return response()->download($path, $fileName, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ])->deleteFileAfterSend(true);
     }
 }

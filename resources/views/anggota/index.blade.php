@@ -11,16 +11,34 @@
             <h2 class="text-2xl font-extrabold text-slate-900">Daftar Anggota</h2>
             <p class="text-sm text-slate-500">Kelola informasi seluruh anggota pramuka gugus depan.</p>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
             <button @click="openTambah()"
                 class="inline-flex items-center gap-2 rounded-full bg-amber-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-amber-200 hover:bg-amber-700 transition">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                 Tambah Anggota
             </button>
+
+            @if(auth()->user()?->role?->name === 'admin')
+                <!-- Import Excel Button -->
+                <button @click="modalImport = true"
+                    class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    Import Excel
+                </button>
+
+                <!-- Export Excel Button -->
+                <a href="{{ route('anggota.export.excel') }}"
+                    class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm font-bold text-emerald-700 shadow-sm hover:bg-emerald-100 transition">
+                    <svg class="h-5 w-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Export Excel
+                </a>
+            @endif
+
+            <!-- Print / View Export -->
             <a href="{{ route('anggota.export') }}"
-                class="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 transition">
-                <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                Ekspor
+                class="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 transition">
+                <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Cetak / Print
             </a>
         </div>
     </div>
@@ -321,6 +339,44 @@
             </form>
         </div>
     </div>
+
+    <!-- Modal Import Excel -->
+    <div x-show="modalImport" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div class="absolute inset-0 bg-slate-900/50" @click="modalImport = false"></div>
+        <div class="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden" @click.stop>
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Import Data Anggota (Excel/CSV)</h3>
+                    <p class="text-xs text-slate-500">Upload file .xlsx atau .csv dengan format kolom sesuai template.</p>
+                </div>
+                <button type="button" @click="modalImport = false" class="h-9 w-9 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <a href="{{ route('anggota.download.template') }}"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm font-semibold hover:bg-emerald-100 transition">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    Download Template Import
+                </a>
+
+                <form method="POST" action="{{ route('anggota.import') }}" enctype="multipart/form-data" class="space-y-4">
+                    @csrf
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5">File Excel / CSV <span class="text-red-500">*</span></label>
+                        <input type="file" name="file" accept=".xlsx,.csv,.txt" required
+                               class="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-emerald-600 file:text-white file:font-semibold hover:file:bg-emerald-700 file:cursor-pointer cursor-pointer">
+                        <p class="mt-2 text-[11px] text-slate-400">Kolom yang didukung: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">no_anggota</code>, <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">nama_lengkap</code>, <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">role</code>, <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">jenis_kelamin</code> (L/P), <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">tanggal_lahir</code>, <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">no_telepon</code>, <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">email</code>, <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">alamat</code>. Baris dengan <strong>No Anggota</strong> yang sudah ada akan diperbarui.</p>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-3 pt-2">
+                        <button type="button" @click="modalImport = false" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 shadow-sm">Proses Import</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -329,6 +385,7 @@
             modalTambah: false,
             modalDetail: false,
             modalEdit: false,
+            modalImport: false,
             loadingDetail: false,
             loadingEdit: false,
             detail: null,

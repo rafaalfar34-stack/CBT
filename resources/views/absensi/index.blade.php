@@ -66,17 +66,32 @@
                 <h3 class="font-bold text-slate-900 text-base">Riwayat Absensi Terdaftar</h3>
                 <p class="text-xs text-slate-500">Seluruh data absensi tersimpan di database SQLite.</p>
             </div>
-            <form method="GET" action="{{ route('absensi.index') }}" class="flex items-center gap-2 w-full sm:w-auto">
-                <select name="kegiatan_id" onchange="this.form.submit()"
-                    class="w-full sm:w-auto px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-amber-500 outline-none">
-                    <option value="">-- Semua Kegiatan --</option>
-                    @foreach($kegiatan as $k)
-                        <option value="{{ $k->id }}" {{ request('kegiatan_id') == $k->id ? 'selected' : '' }}>
-                            {{ $k->nama_kegiatan }}
-                        </option>
-                    @endforeach
-                </select>
-            </form>
+            <div class="flex flex-wrap items-center gap-2">
+                @if(auth()->user()?->role?->name === 'admin')
+                    <!-- Export Excel Button (Admin) -->
+                    <a href="{{ route('absensi.export.excel') }}"
+                       class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition shadow-sm">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Export Excel
+                    </a>
+                @endif
+                <a href="{{ route('absensi.export') }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">
+                    <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    Cetak
+                </a>
+                <form method="GET" action="{{ route('absensi.index') }}" class="flex items-center gap-2 w-full sm:w-auto">
+                    <select name="kegiatan_id" onchange="this.form.submit()"
+                        class="w-full sm:w-auto px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-amber-500 outline-none">
+                        <option value="">-- Semua Kegiatan --</option>
+                        @foreach($kegiatan as $k)
+                            <option value="{{ $k->id }}" {{ request('kegiatan_id') == $k->id ? 'selected' : '' }}>
+                                {{ $k->nama_kegiatan }}
+                            </option>
+                        @endforeach
+                    </select>
+                </form>
+            </div>
         </div>
 
         <div class="overflow-x-auto">

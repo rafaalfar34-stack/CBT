@@ -1,32 +1,27 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\AnggotaController;
-use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\AbsensiController;
-use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\AnggotaController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\MateriController;
 use App\Http\Controllers\GaleriController;
+use App\Http\Controllers\KegiatanController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\MateriController;
 use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the Laravel ServiceProvider within a group which
-| is assigned the "web" middleware group. Build something great!
-|
 */
 
-Route::get('/login', [App\Http\Controllers\AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [App\Http\Controllers\AuthController::class, 'login']);
-Route::get('/register', [App\Http\Controllers\AuthController::class, 'showRegisterForm'])->name('register');
-Route::post('/register', [App\Http\Controllers\AuthController::class, 'register']);
-Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->name('logout');
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/', function () {
     return view('welcome');
@@ -40,14 +35,35 @@ Route::middleware(['auth', 'role:admin,pembina,anggota'])->group(function () {
     })->name('dashboard.tables');
 });
 
-// Role-based routing for specific features
+// Fitur khusus Admin saja
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    // Anggota: Import & Export Excel (Admin)
+    Route::get('anggota/export-excel', [AnggotaController::class, 'exportExcel'])->name('anggota.export.excel');
+    Route::get('anggota/download-template', [AnggotaController::class, 'downloadTemplate'])->name('anggota.download.template');
+    Route::post('anggota/import', [AnggotaController::class, 'import'])->name('anggota.import');
+
+    // Absensi: Export Excel (Admin)
+    Route::get('absensi/export-excel', [AbsensiController::class, 'exportExcel'])->name('absensi.export.excel');
+
+    // Materi CRUD (Admin)
+    Route::get('/materi/create', [MateriController::class, 'create'])->name('materi.create');
+    Route::post('/materi', [MateriController::class, 'store'])->name('materi.store');
+    Route::get('/materi/{materi}/edit', [MateriController::class, 'edit'])->name('materi.edit');
+    Route::put('/materi/{materi}', [MateriController::class, 'update'])->name('materi.update');
+    Route::delete('/materi/{materi}', [MateriController::class, 'destroy'])->name('materi.destroy');
+
+    // Verifikasi Laporan Member (Admin)
+    Route::post('laporan/{id}/verify', [LaporanController::class, 'verify'])->name('laporan.verify');
+});
+
+// Role-based routing for Admin & Pembina
 Route::middleware(['auth', 'role:admin,pembina'])->group(function () {
-    // Anggota: export must be registered before the resource/show route
+    // Anggota
     Route::get('anggota/export', [AnggotaController::class, 'export'])->name('anggota.export');
     Route::get('anggota', [AnggotaController::class, 'index'])->name('anggota.index');
     Route::resource('anggota', AnggotaController::class)->except(['index', 'create', 'edit']);
 
-    // Kegiatan: export must be registered before the resource/show route
+    // Kegiatan
     Route::get('kegiatan/export/{id}', [KegiatanController::class, 'export'])->name('kegiatan.export');
     Route::resource('kegiatan', KegiatanController::class);
 
@@ -69,7 +85,7 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
 
-// ---------- MATERI ----------
+// ---------- MATERI (View Only for All) ----------
 Route::middleware(['auth'])->group(function () {
     Route::get('/materi', [MateriController::class, 'index'])->name('materi.index');
 });

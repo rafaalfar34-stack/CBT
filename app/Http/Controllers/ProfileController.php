@@ -11,6 +11,7 @@ class ProfileController extends Controller
     public function show()
     {
         $user = Auth::user();
+
         return view('profile.show', compact('user'));
     }
 
@@ -20,7 +21,7 @@ class ProfileController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,
+            'email' => 'required|email|unique:users,email,'.$user->id,
         ]);
 
         $user->update($validated);
@@ -35,7 +36,7 @@ class ProfileController extends Controller
             'password' => 'required|string|min:6|confirmed',
         ]);
 
-        if (!Hash::check($validated['current_password'], Auth::user()->password)) {
+        if (! Hash::check($validated['current_password'], Auth::user()->password)) {
             return back()->withErrors(['current_password' => 'Password saat ini tidak sesuai.']);
         }
 

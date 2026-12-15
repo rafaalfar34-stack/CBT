@@ -24,6 +24,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+
             return redirect()->intended('/dashboard');
         }
 
@@ -53,7 +54,7 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);
 
-        // Akun baru otomatis mendapat role "anggota" (akun biasa)
+        // Akun baru otomatis dan dapat role anggota
         $role = Role::firstOrCreate(
             ['name' => 'anggota'],
             ['deskripsi' => 'Anggota Pramuka']
@@ -68,7 +69,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('dashboard')->with('success', 'Akun berhasil dibuat. Selamat datang, ' . $user->name . '!');
+        return redirect()->route('dashboard')->with('success', 'Akun berhasil dibuat. Selamat datang, '.$user->name.'!');
     }
 
     public function logout(Request $request)

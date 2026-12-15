@@ -42,7 +42,7 @@
                     </div>
                     <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-400">
                         <span>{{ $item->tanggal ? date('d M Y', strtotime($item->tanggal)) : $item->created_at->format('d M Y') }}</span>
-                        @if(auth()->user()->role->name === 'admin' || auth()->id() === $item->user_id)
+                        @if((auth()->user()?->role?->name ?? '') === 'admin' || auth()->id() === $item->user_id)
                             <form method="POST" action="{{ route('galeri.destroy', $item->id) }}" onsubmit="return confirm('Hapus foto dokumentasi ini?')" class="inline">
                                 @csrf
                                 @method('DELETE')

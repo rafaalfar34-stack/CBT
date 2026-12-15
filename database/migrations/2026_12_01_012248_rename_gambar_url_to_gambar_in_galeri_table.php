@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (Schema::hasColumn('galeri', 'gambar_url') && !Schema::hasColumn('galeri', 'gambar')) {
+        if (Schema::hasColumn('galeri', 'gambar_url') && ! Schema::hasColumn('galeri', 'gambar')) {
             Schema::table('galeri', function (Blueprint $table) {
                 $table->renameColumn('gambar_url', 'gambar');
             });
@@ -23,7 +23,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        if (Schema::hasColumn('galeri', 'gambar') && !Schema::hasColumn('galeri', 'gambar_url')) {
+        if (Schema::hasColumn('galeri', 'gambar') && ! Schema::hasColumn('galeri', 'gambar_url')) {
             Schema::table('galeri', function (Blueprint $table) {
                 $table->renameColumn('gambar', 'gambar_url');
             });

@@ -14,8 +14,11 @@
         <div class="flex-1">
             <h2 class="text-2xl font-bold text-slate-900">{{ $user->name }}</h2>
             <p class="text-sm text-slate-500 mt-1">{{ $user->email }}</p>
-            <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold uppercase {{ $user->role->name === 'admin' ? 'bg-purple-100 text-purple-700' : ($user->role->name === 'pembina' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700') }}">
-                {{ $user->role->name ?? 'Member' }}
+            @php
+                $profileRole = $user->role?->name ?? 'member';
+            @endphp
+            <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold uppercase {{ $profileRole === 'admin' ? 'bg-purple-100 text-purple-700' : ($profileRole === 'pembina' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700') }}">
+                {{ $profileRole }}
             </span>
         </div>
         <div class="text-right hidden sm:block">

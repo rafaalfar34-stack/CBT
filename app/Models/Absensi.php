@@ -8,8 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class Absensi extends Model
 {
     use HasFactory;
+
     protected $table = 'absensi';
+
     public $timestamps = false;
+
     protected $fillable = ['anggota_id', 'kegiatan_id', 'status', 'tanggal_absensi'];
 
     public function anggota()

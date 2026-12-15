@@ -24,7 +24,7 @@
                 </div>
 
                 <form method="POST" action="{{ route('login') }}" class="space-y-4">
-                    @csrf
+                    @csrf 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
                         <input type="email" name="email" value="{{ old('email') }}" required autofocus

@@ -8,8 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Laporan extends Model
 {
     use HasFactory;
+
     protected $table = 'laporan';
-    protected $fillable = ['kegiatan_id', 'judul_laporan', 'isi_laporan', 'user_id'];
+
+    protected $fillable = ['kegiatan_id', 'judul_laporan', 'isi_laporan', 'user_id', 'status', 'catatan_admin'];
 
     public function kegiatan()
     {

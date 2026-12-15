@@ -34,7 +34,8 @@
           }
       }">
 
-    <!-- Sidebar -->
+    <!-- Sidebar (hanya untuk user yang sudah login) -->
+    @auth
     <aside x-cloak
            :class="[
                sidebarOpen ? 'translate-x-0 shadow-2xl lg:shadow-none' : '-translate-x-full',
@@ -266,15 +267,16 @@
             </div>
         </div>
     </aside>
+    @endauth
 
     <!-- Main Container -->
-    <!-- Margin kiri otomatis menyesuaikan: jika sidebar normal = lg:pl-64; jika dikecilkan = lg:pl-20; jika tertutup = pl-0 -->
-    <div :class="sidebarOpen ? (sidebarMini ? 'lg:pl-20 pl-0' : 'lg:pl-64 pl-0') : 'pl-0'"
+    <!-- Margin kiri otomatis menyesuaikan: jika sidebar normal = lg:pl-64; jika dikecilkan = lg:pl-20; jika tertutup/tamu = pl-0 -->
+    <div @auth :class="sidebarOpen ? (sidebarMini ? 'lg:pl-20 pl-0' : 'lg:pl-64 pl-0') : 'pl-0'" @endauth
          class="transition-all duration-300 min-h-screen flex flex-col">
         
         <!-- Header Atas Sticky -->
         <header class="sticky top-0 z-30 flex h-16 items-center gap-3 sm:gap-4 border-b border-slate-200 bg-white/95 backdrop-blur px-4 sm:px-6">
-            
+            @auth
             <!-- Tombol Toggle Sidebar / Mini Sidebar -->
             <button @click="toggleSidebar()"
                     :title="sidebarMini ? 'Perbesar Sidebar' : 'Kecilkan Sidebar'"
@@ -283,12 +285,25 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
+            @else
+            <!-- Logo (khusus tamu) -->
+            <a href="{{ url('/') }}" class="flex items-center gap-2 shrink-0" title="Beranda">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-slate-900 font-black text-lg shrink-0 shadow-sm">
+                    P
+                </div>
+                <div class="min-w-0">
+                    <div class="text-sm font-bold leading-tight text-slate-900 truncate">Pramuka SMP</div>
+                    <div class="text-[11px] text-slate-400 truncate">Sistem Informasi</div>
+                </div>
+            </a>
+            @endauth
 
             <!-- Judul Halaman -->
             <div class="flex-1 min-w-0">
                 <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">@yield('header', 'Dashboard')</h1>
             </div>
 
+            @auth
             <!-- Tombol Cepat Kecilkan/Lebarkan di Header (Khusus Desktop) -->
             <div class="hidden lg:flex items-center">
                 <button type="button"
@@ -307,6 +322,116 @@
             <div class="text-xs sm:text-sm font-medium text-slate-500 hidden sm:block">
                 {{ now()->translatedFormat('l, d F Y') }}
             </div>
+
+            @if(auth()->user()?->role?->name === 'admin')
+                @php
+                    $pendingLaporans = \App\Models\Laporan::with(['user', 'kegiatan'])
+                        ->where('status', 'pending')
+                        ->latest()
+                        ->take(8)
+                        ->get();
+                    $pendingLaporanCount = \App\Models\Laporan::where('status', 'pending')->count();
+                @endphp
+                <!-- Lonceng Notifikasi Laporan Pending (Admin) -->
+                <div class="relative" x-data="{ bellOpen: false }" @click.outside="bellOpen = false">
+                    <button type="button"
+                            @click="bellOpen = !bellOpen"
+                            class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shadow-sm shrink-0"
+                            title="{{ $pendingLaporanCount > 0 ? $pendingLaporanCount . ' laporan member menunggu verifikasi' : 'Tidak ada laporan pending' }}">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                        @if($pendingLaporanCount > 0)
+                            <span class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white shadow">
+                                {{ $pendingLaporanCount }}
+                            </span>
+                        @endif
+                    </button>
+
+                    <!-- Dropdown Lonceng -->
+                    <div x-show="bellOpen"
+                         x-cloak
+                         x-transition
+                         class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 overflow-hidden">
+                        <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50">
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900">Verifikasi Laporan Member</h4>
+                                <p class="text-[11px] text-slate-500">{{ $pendingLaporanCount }} laporan menunggu persetujuan</p>
+                            </div>
+                            <a href="{{ route('laporan.index', ['status' => 'pending']) }}"
+                               class="text-xs font-semibold text-amber-600 hover:underline">
+                                Lihat Semua
+                            </a>
+                        </div>
+
+                        <div class="max-h-96 overflow-y-auto divide-y divide-slate-100">
+                            @forelse($pendingLaporans as $pendingItem)
+                                <div class="p-3.5 hover:bg-slate-50 transition space-y-2">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <a href="{{ route('laporan.show', $pendingItem->id) }}"
+                                               class="text-xs font-bold text-slate-900 hover:text-amber-600 block truncate">
+                                                {{ $pendingItem->judul_laporan }}
+                                            </a>
+                                            <p class="text-[11px] text-slate-500 truncate">
+                                                Oleh: <span class="font-medium text-slate-700">{{ $pendingItem->user->name ?? 'Member' }}</span>
+                                                · {{ $pendingItem->kegiatan->nama_kegiatan ?? '-' }}
+                                            </p>
+                                        </div>
+                                        <span class="shrink-0 text-[10px] text-slate-400">
+                                            {{ $pendingItem->created_at?->diffForHumans() }}
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <form method="POST" action="{{ route('laporan.verify', $pendingItem->id) }}" class="inline">
+                                            @csrf
+                                            <input type="hidden" name="status" value="disetujui">
+                                            <button type="submit"
+                                                    class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold hover:bg-emerald-700 transition">
+                                                Terima
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="{{ route('laporan.verify', $pendingItem->id) }}" class="inline">
+                                            @csrf
+                                            <input type="hidden" name="status" value="ditolak">
+                                            <button type="submit"
+                                                    class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold hover:bg-red-700 transition">
+                                                Tolak
+                                            </button>
+                                        </form>
+                                        <a href="{{ route('laporan.show', $pendingItem->id) }}"
+                                           class="ml-auto px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold hover:bg-slate-200 transition">
+                                            Detail
+                                        </a>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="px-4 py-8 text-center text-xs text-slate-400">
+                                    Semua laporan member sudah diverifikasi.
+                                </div>
+                            @endforelse
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            <!-- Tombol Profil -->
+            <a href="{{ route('profile.show') }}"
+               class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shadow-sm shrink-0 font-bold text-xs uppercase text-amber-600"
+               title="Profil Saya">
+                {{ strtoupper(substr(auth()->user()?->name ?? 'U', 0, 1)) }}
+            </a>
+            @else
+            <!-- Tombol Login / Daftar (Khusus Tamu) -->
+            <div class="flex items-center gap-2">
+                <a href="{{ route('login') }}"
+                   class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition shadow-sm">
+                    Masuk
+                </a>
+                <a href="{{ route('register') }}"
+                   class="px-4 py-2 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 transition shadow-sm">
+                    Daftar
+                </a>
+            </div>
+            @endauth
         </header>
 
         <!-- Main Content Area -->
@@ -317,7 +442,13 @@
                     <span>{{ session('success') }}</span>
                 </div>
             @endif
-            @if ($errors->any())
+            @if (session('error'))
+                <div class="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 shadow-sm">
+                    <svg class="h-5 w-5 text-red-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>{{ session('error') }}</span>
+                </div>
+            @endif
+            @if (isset($errors) && $errors->any())
                 <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 shadow-sm">
                     <div class="font-semibold mb-1">Terjadi kesalahan:</div>
                     <ul class="list-disc list-inside space-y-0.5 text-xs">

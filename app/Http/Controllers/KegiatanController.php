@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Anggota;
 use App\Models\Kegiatan;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class KegiatanController extends Controller
 {
@@ -13,7 +13,7 @@ class KegiatanController extends Controller
         $query = Kegiatan::with('role');
 
         if ($request->has('search') && $request->search != '') {
-            $query->where('nama_kegiatan', 'like', '%' . $request->search . '%');
+            $query->where('nama_kegiatan', 'like', '%'.$request->search.'%');
         }
 
         $kegiatan = $query->paginate(10);
@@ -52,6 +52,7 @@ class KegiatanController extends Controller
     public function edit($id)
     {
         $kegiatan = Kegiatan::findOrFail($id);
+
         return view('kegiatan.edit', compact('kegiatan'));
     }
 
@@ -81,7 +82,7 @@ class KegiatanController extends Controller
     public function export($id)
     {
         $kegiatan = Kegiatan::findOrFail($id);
-        $anggota = \App\Models\Anggota::all();
+        $anggota = Anggota::all();
 
         return view('kegiatan.export', compact('kegiatan', 'anggota'));
     }
